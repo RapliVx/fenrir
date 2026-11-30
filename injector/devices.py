@@ -905,6 +905,24 @@ DEVICES = [
         'KJ7',
         'Tecno Spark 20 Pro+',
         {
+            'stage1': PayloadStage(
+                'stage1',
+                0xFFFF000050F247B0,  # emmc_init()+4 (16B-aligned, unused on UFS KJ7)
+                0xFFFF000050F04A3C,  # bl platform_init()
+                description='Pre-platform initialization stage',
+            ),
+            'stage2': PayloadStage(
+                'stage2',
+                0xFFFF000050F205E0,  # msdc_tune_cmdrsp() (unused on UFS KJ7)
+                0xFFFF000050F0CFD8,  # bl notify_enter_fastboot()
+                description='Pre-fastboot initialization stage',
+            ),
+            'stage3': PayloadStage(
+                'stage3',
+                0xFFFF000050F21930,  # msdc_config_bus() (unused on UFS KJ7)
+                0xFFFF000050F0CFF4,  # bl dprintf("%s:%d: Notify boot linux.\n")
+                description='Linux initialization stage',
+            ),
             'sec_get_vfy_policy': PatchStage(
                 'sec_get_vfy_policy',
                 pattern='00 01 00 b4 fd 7b bf a9',
